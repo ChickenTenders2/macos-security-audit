@@ -1,0 +1,4 @@
+colorama==0.4.6 #Simplifies process of adding colored text and styling to terminal output
+psutil==5.9.5 #Retrieve information on running processes and system utilization (CPU, ram, disks, network, sensors)
+requests==2.31.0 #Send HTTP requests easily
+jinja2==3.1.4 #Templating engine for Python

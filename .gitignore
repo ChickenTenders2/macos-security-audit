@@ -1,0 +1,25 @@
+# Python
+# Ignore __pycache__ directories
+__pycache__/ 
+# Ignore compiled files
+*.py[cod] 
+# Ignore compiled files
+*$py.class 
+# Ignore virtual environment directory
+audit_env/ 
+# Ignore environment variable files
+.env 
+
+# Reports (don't commit personal audit results)
+reports/*.html 
+reports/*.pdf 
+reports/*.json 
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store 
