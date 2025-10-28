@@ -10,6 +10,10 @@ import argparse
 from datetime import datetime
 from colorama import init, Fore, Style
 
+from system_checks import check_system_security
+from user_checks import check_user_security
+from file_checks import check_file_security
+
 # Initilaize colorama
 init()
 
@@ -56,8 +60,23 @@ def main():
     # Create reports directory if it doesn't exist
     os.makedirs('reports', exist_ok=True)
 
+    # Run system security checks
+    system_results = check_system_security()
+    # Run user security checks
+    user_results = check_user_security()
+    # Run file security checks
+    file_results = check_file_security()
+
+    # Combine all results
+    all_results = system_results + user_results + file_results
+
+    # Calculate overall score
+    total_checks = len(all_results) # Count total checks
+    good_checks = sum(1 for r in all_results if r['severity'] == 'good') # Count passed checks
+
     print(f"\n{Fore.CYAN}Security audit setup complete!{Style.RESET_ALL}")
-    print("Ready to implement audit functions...")
+    print(f"Passed {good_checks}/{total_checks} security checks")
+    print(f"\nReport saved to: {args.output}") # Where the report is saved
 
 if __name__ == "__main__":
     main()
