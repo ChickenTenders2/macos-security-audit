@@ -14,6 +14,7 @@ from system_checks import check_system_security
 from user_checks import check_user_security
 from file_checks import check_file_security
 from network_checks import check_network_security
+from report_generator import generate_html_report, calculate_security_score
 
 # Initilaize colorama
 init()
@@ -78,17 +79,26 @@ def main():
     good_checks = sum(1 for r in all_results if r['severity'] == 'good') # Count passed checks
     critical_checks = sum(1 for r in all_results if r['severity'] == 'critical') # Count critical checks
     warning_checks = sum(1 for r in all_results if r['severity'] == 'warning') # Count warning checks
+    security_score = calculate_security_score(all_results) # Calculate scores
 
-    print(f"\n{Fore.CYAN}{'='*50}{Style.RESET_ALL}")
-    print(f"\n{Fore.CYAN}Security audit setup complete!{Style.RESET_ALL}")
-    print(f"{Fore.CYAN}{'='*50}{Style.RESET_ALL}")
+    # Generate HTML report
+    print(f"\n{Fore.CYAN}Generating report...{Style.RESET_ALL}")
+    report_path = generate_html_report(all_results, args.output)
+
+    print(f"\n{Fore.CYAN}{'='*60}{Style.RESET_ALL}")
+    print(f"\n{Fore.CYAN}Security Audit Complete!{Style.RESET_ALL}")
+    print(f"{Fore.CYAN}{'='*60}{Style.RESET_ALL}")
+
+    print(f"{Fore.YELLOW}Overall Security Score: {security_score}/10{Style.RESET_ALL}\n")
+
     print(f"\n{Fore.GREEN}✓ Passed: {good_checks}/{total_checks} checks{Style.RESET_ALL}")
     if warning_checks > 0:
         print(f"{Fore.YELLOW}⚠ Warnings: {warning_checks}{Style.RESET_ALL}")
     if critical_checks > 0:
         print(f"{Fore.RED}✗ Critical: {critical_checks}{Style.RESET_ALL}")
 
-    print(f"\n{Fore.BLUE}Report saved to: {args.output}{Style.RESET_ALL}") # Where the report is saved
+    print(f"\n{Fore.GREEN}✓ Report generated successfully!{Style.RESET_ALL}")
+    print(f"{Fore.BLUE}📄 Open report: file://{os.path.abspath(report_path)}{Style.RESET_ALL}\n") # Show path
 
 if __name__ == "__main__":
     main()
